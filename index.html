@@ -65,6 +65,10 @@ button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
 .chips .chip{white-space:normal;text-align:left}
 label{font-size:14.5px}
 .row label{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;gap:4px;direction:ltr;margin-top:6px}
+.grid .cell{height:36px;border-radius:6px;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff}
+.grid .cell.idle{background:var(--surface2);color:var(--muted);font-weight:500;font-size:12px;border:1px dashed var(--line)}
+.grid .rowl{font-size:12px;color:var(--muted);display:flex;align-items:center}
 /* ---------- layout ---------- */
 main{max-width:1080px;margin:-42px auto 0;padding:0 16px 40px;position:relative}
 .lec-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
@@ -90,7 +94,8 @@ main{max-width:1080px;margin:-42px auto 0;padding:0 16px 40px;position:relative}
 .w{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
 .note{margin:12px 0 0;padding:10px 12px;background:var(--surface2);border-radius:10px;font-size:15px;min-height:46px}
 .btn{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:600}
-[data-theme="dark"] .btn,:root:not([data-theme="light"]) .btn{color:#06201e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.ghost){color:#06201e}}
+:root[data-theme="dark"] .btn:not(.ghost){color:#06201e}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn.warn{background:var(--bad);color:#fff}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -185,7 +190,8 @@ input[type=range]{width:100%;accent-color:var(--teal)}
 .os h4{margin:0 0 8px;font-size:14.5px}
 .blk{border-radius:8px;padding:6px 8px;margin:5px 0;font-size:13.5px;font-weight:600;background:var(--blue-soft);color:var(--blue);border:1.5px solid transparent;transition:all .3s}
 .blk.k{background:#ccd6e0;color:#0f2230}
-[data-theme="dark"] .blk.k,:root:not([data-theme="light"]) .blk.k{background:#2a4256;color:#e6eef5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .blk.k{background:#2a4256;color:#e6eef5}}
+:root[data-theme="dark"] .blk.k{background:#2a4256;color:#e6eef5}
 .blk.dead{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
 .blk.fix{background:var(--good-soft);color:var(--good);border-color:var(--good)}
 .kernel{border:2px dashed var(--ink);border-radius:10px;padding:6px 10px;margin:6px 0}
@@ -202,7 +208,8 @@ input[type=range]{width:100%;accent-color:var(--teal)}
 .seg-m.on{outline:3px solid var(--amber);outline-offset:-3px}
 .m-stack{background:var(--teal-soft)}.m-free{background:var(--surface);cursor:default;color:var(--muted);font-weight:500;min-height:40px}.m-heap{background:var(--blue-soft)}.m-data{background:var(--amber-soft)}.m-text{background:var(--bad-soft)}
 .fr{background:var(--teal);color:#fff;border-radius:6px;font-size:12px;padding:1px 6px}.hp{background:var(--blue);color:#fff;border-radius:6px;font-size:12px;padding:1px 6px}
-[data-theme="dark"] .fr,[data-theme="dark"] .hp,:root:not([data-theme="light"]) .fr,:root:not([data-theme="light"]) .hp{color:#06201e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fr,:root:not([data-theme="light"]) .hp{color:#06201e}}
+:root[data-theme="dark"] .fr,:root[data-theme="dark"] .hp{color:#06201e}
 
 /* states */
 .sv{width:100%;max-width:560px;margin:0 auto;display:block}
@@ -311,7 +318,7 @@ footer span{font-size:14px;direction:ltr;display:block;opacity:.85}
 
 <footer>
   <b>Dr. Ali A. Ahmed</b>
-  <span>Advanced Operating Systems · Minia University</span>
+  <span>Dept. of Computer Science, Faculty of Science, Minia University</span>
 </footer>
 
 <script>
@@ -526,6 +533,95 @@ CONCEPTS.l5=`
 
 <section class="concept"><h3>مواضيع متقدمة</h3>
 <div class="w" data-w="picker" data-set="mem"></div></section>
+`;
+
+
+CONCEPTS.sd=`
+<div class="keys"><h2>أهم النقاط للحفظ</h2><ul>
+<li><b class="en">Race condition</b>: نتيجة بتعتمد على ترتيب التنفيذ، لأن <span class="en">count++</span> = load + add + store.</li>
+<li>حل الـ critical section لازم يحقق: <span class="en">Mutual Exclusion, Progress, Bounded Waiting</span>.</li>
+<li><b class="en">Mutex</b> له owner، و<b class="en">Semaphore</b> مالوش owner وممكن يعدّ موارد. والـ <b class="en">Monitor</b> بيطبّق الحماية تلقائياً.</li>
+<li><b class="en">Deadlock</b> يحتاج الأربع شروط مع بعض: <span class="en">Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait</span>.</li>
+<li>التعامل معاه: <span class="en">Prevention, Avoidance (Banker), Detection &amp; Recovery, Ignore</span>.</li></ul></div>
+
+<section class="concept"><h3>الـ Race Condition خطوة بخطوة</h3>
+<p>count يبدأ بـ 5 وthread A وB كل واحد بينفذ count++. اضغط «الخطوة التالية» وقارن النتيجة من غير lock ومعاه.</p>
+<div class="w" data-w="race"></div></section>
+
+<section class="concept"><h3>الـ Critical Section والأدوات</h3>
+<div class="w" data-w="picker" data-set="sync"></div></section>
+
+<section class="concept"><h3>جرّب الـ Semaphore بنفسك</h3>
+<p>غيّر القيمة الابتدائية (1 = binary، 3 = counting) واضغط على أزرار العمليات. لاحظ إن القيمة بتنزل سالب لما حد يتبلوك، والعدد السالب = عدد المنتظرين.</p>
+<div class="w" data-w="sem"></div></section>
+
+<section class="concept"><h3>الـ Dining Philosophers</h3>
+<p>5 فلاسفة و5 شوك. كل واحد يمسك الشوكة الشمال الأول. شوف إيه اللي يحصل، وبعدين جرّب الحل (4 بس يقعدوا).</p>
+<div class="w" data-w="phil"></div></section>
+
+<section class="concept"><h3>الـ Deadlock والـ Resource Allocation Graph</h3>
+<p>P1 ماسكة R1 وP2 ماسكة R2. شغّل طلبات الانتظار وشوف الـ cycle، وبعدين جرّب الـ recovery.</p>
+<div class="w" data-w="rag"></div></section>
+
+<section class="concept"><h3>الـ Safe State (Banker) بنفسك</h3>
+<p>عدّل الأرقام (مورد واحد). المحاكي بيدوّر على safe sequence. القيم الافتراضية هي مثال الاختبارات.</p>
+<div class="w" data-w="banker"></div></section>
+
+<section class="concept"><h3>طرق التعامل مع الـ Deadlock</h3>
+<div class="w" data-w="picker" data-set="dl"></div></section>
+`;
+CONCEPTS.l6=`
+<div class="keys"><h2>أهم النقاط للحفظ</h2><ul>
+<li>الـ <b class="en">power wall</b> هو السبب في الانتقال لـ multicore. و<b class="en">SMP</b> = OS واحد وأي CPU، و<b class="en">AMP</b> = لكل CPU دور.</li>
+<li><b class="en">UMA</b> نفس الـ latency (والـ bus بيزحم)، و<b class="en">NUMA</b> local سريع وremote بطيء ويحتاج affinity.</li>
+<li>البيانات بتتنسخ في <b class="en">cache lines</b> (64B)، فالـ <b class="en">cache coherence</b> لازم.</li>
+<li><b class="en">MESI</b>: Modified, Exclusive, Shared, Invalid، وهو write-invalidate.</li>
+<li><b class="en">False sharing</b>: متغيرين مختلفين في نفس الـ line، والحل padding أو partitioning.</li></ul></div>
+
+<section class="concept"><h3>أساسيات الـ Multiprocessor</h3>
+<div class="w" data-w="picker" data-set="mp"></div></section>
+
+<section class="concept"><h3>الـ NUMA: قريب ولا بعيد؟</h3>
+<p>حرّك مكان الـ thread ومكان الذاكرة وشوف التأثير. الهدف: الـ thread والذاكرة على نفس الـ node.</p>
+<div class="w" data-w="numa"></div></section>
+
+<section class="concept"><h3>محاكي الـ MESI</h3>
+<p>3 cores ومتغير واحد x. اضغط على Read وWrite لأي core وشوف الحالات. جرّب تتبع مثال الشرائح: C0 read، C1 read، C0 write، C1 read.</p>
+<div class="w" data-w="mesi"></div></section>
+
+<section class="concept"><h3>Snooping ضد Directory، وInvalidate ضد Update</h3>
+<div class="w" data-w="picker" data-set="coh"></div></section>
+
+<section class="concept"><h3>الـ False Sharing</h3>
+<p>thread بيكتب في a وthread بيكتب في b بالتبادل. قارن الحالتين: متجاورين في نفس الـ line، ومفصولين بـ padding.</p>
+<div class="w" data-w="fs"></div></section>
+`;
+CONCEPTS.l7=`
+<div class="keys"><h2>أهم النقاط للحفظ</h2><ul>
+<li>الـ multiprocessor بيضيف سؤال: <b>على أنهي CPU؟</b> وهل يفضل عليه؟</li>
+<li><b class="en">SQMS</b> بسيط ومتوازن لكن فيه lock وaffinity ضعيف. <b class="en">MQMS</b> بيكبر وaffinity كويس لكن فيه imbalance.</li>
+<li>الـ <b class="en">affinity</b>: soft (محاولة) وhard (ضمان). والـ <b class="en">load balancing</b>: push وpull وhybrid.</li>
+<li>لازم نوازن بين الـ balance والـ affinity: هاجر بس لما الـ imbalance يغلى أكتر من خسارة الـ cache.</li>
+<li>الـ <b class="en">gang scheduling</b>: threads التطبيق كلها مع بعض. والـ <b class="en">makespan</b> = وقت انتهاء آخر job.</li></ul></div>
+
+<section class="concept"><h3>الصورة الكبيرة</h3>
+<div class="w" data-w="picker" data-set="ms"></div></section>
+
+<section class="concept"><h3>الـ Affinity: الـ jobs بتقفز ولا بتثبت؟</h3>
+<p>5 jobs (A–E) على 4 CPUs. بدّل بين الحالتين وشوف كام job بيتنقل.</p>
+<div class="w" data-w="aff"></div></section>
+
+<section class="concept"><h3>الـ Load Imbalance في الـ MQMS</h3>
+<p>CPU0 فيه A وC، وCPU1 فيه B وD. اضغط على الـ job علشان تخلّصه وشوف الأوقات، وبعدين فعّل الـ pull migration.</p>
+<div class="w" data-w="qs"></div></section>
+
+<section class="concept"><h3>الـ Makespan: Greedy ضد الأطول أولاً</h3>
+<p>عدّل أطوال الـ jobs وعدد الـ CPUs. القاعدة: ادي الـ job للـ CPU الأقل حملاً.</p>
+<div class="w" data-w="mk"></div></section>
+
+<section class="concept"><h3>الـ Gang Scheduling</h3>
+<p>تطبيق بـ 4 threads وتطبيقين بـ thread واحد على 4 CPUs. قارن الضايع في الحالتين.</p>
+<div class="w" data-w="gang"></div></section>
 `;
 
 /* ===================== QUESTION BANK ===================== */
@@ -944,6 +1040,372 @@ E.l5=[
 <li><b>Paging vs Segmentation:</b> الـ paging حجمه ثابت، internal fragmentation، مخفي عن الـ programmer. الـ segmentation حجمه متغير، external fragmentation، ظاهر للـ programmer، والعنوان ⟨segment, offset⟩ مع trap لو offset ≥ limit.</li></ul>`}
 ];
 
+
+Q.sd=[
+{q:'What is the main cause of a race condition?',
+ o:['Several threads access shared data without synchronization, so the result depends on the execution order.','The CPU runs too fast for the memory.','Two processes use different files.','A program uses too many local variables.'],
+ e:'الـ race condition بتحصل لما أكتر من thread يوصلوا لنفس الـ shared data من غير تنظيم، فالنتيجة بتعتمد على ترتيب التنفيذ.'},
+{q:'count = 5 and two threads each run count++ at the same time. The expected result is 7. What can the program actually print?',
+ o:['6, because one update can be lost','Always 7','Always 5','Always 10'],
+ e:'count++ مش خطوة واحدة، دي 3 خطوات: load وadd وstore. لو الـ context switch جه في النص، الاتنين يقروا 5 ويكتبوا 6، فبيضيع update.'},
+{q:'Which three requirements must a critical-section solution satisfy?',
+ o:['Mutual Exclusion, Progress, Bounded Waiting','Speed, Size, Cost','Entry, Exit, Remainder','Deadlock, Livelock, Starvation'],
+ e:'الحل لازم يحقق: Mutual Exclusion (واحد بس جوه)، Progress (قرار الدخول ميتأجلش للأبد)، Bounded Waiting (حد أقصى للانتظار).'},
+{q:'What is the key difference between a mutex and a semaphore?',
+ o:['A mutex has an owner (only the owner can release it); a semaphore has no owner and can count several resources.','A mutex counts resources; a semaphore has an owner.','They are exactly the same.','A mutex works only in monitors.'],
+ e:'الـ mutex له owner، وبس اللي قفله يفتحه. الـ semaphore مالوش owner، وممكن يعدّ أكتر من resource.'},
+{q:'A pool has 3 identical database connections. Which tool fits best, and what is its initial value?',
+ o:['A counting semaphore starting at 3','A binary semaphore starting at 1','A mutex starting at 3','A monitor with value 0'],
+ e:'الـ counting semaphore بيتحكم في N موارد متطابقة، فبنبدأه بـ 3. الـ binary semaphore (0 أو 1) يصلح لمورد واحد بس.'},
+{q:'Which list contains the four Coffman conditions?',
+ o:['Mutual exclusion, hold and wait, no preemption, circular wait','Mutual exclusion, progress, bounded waiting, aging','Hold and wait, starvation, paging, spooling','Safe state, unsafe state, request, release'],
+ e:'الأربعة: Mutual Exclusion وHold and Wait وNo Preemption وCircular Wait. لازم يتحققوا كلهم مع بعض علشان يحصل deadlock.'},
+{q:'Deadlock can happen even if only one of the four Coffman conditions holds.',tf:true,a:1,o:['True','False'],
+ e:'غلط. لازم الأربع شروط يتحققوا مع بعض. كسر شرط واحد بس بيمنع الـ deadlock (وده أساس الـ prevention).'},
+{q:'In a Resource Allocation Graph, which statement is correct?',
+ o:['A cycle means deadlock only if every resource has a single instance; with several instances it is only possible.','A cycle always means deadlock.','No cycle means a deadlock exists.','A dashed arrow means the resource is held by the process.'],
+ e:'الـ cycle مع single-instance معناها deadlock أكيد. ومع instances متعددة ممكن يبقى في deadlock أو لأ. والسهم المتقطع (request) من process لـ resource، والمتصل (assignment) من resource لـ process.'},
+{q:'Which strategy checks every request and keeps the system in a safe state (for example the Banker algorithm)?',
+ o:['Deadlock avoidance','Deadlock prevention','Deadlock detection','The ostrich approach'],
+ e:'الـ Avoidance بيفحص كل طلب ويحافظ على safe state (Banker). أما الـ prevention فبيكسر شرط من Coffman بالتصميم.'},
+{q:'What is a safe state?',
+ o:['A state where some order exists in which every process can finish with the available resources','A state where no process is running','A state where all resources are free','A state where deadlock has already happened'],
+ e:'الـ safe state يعني في ترتيب (safe sequence) كل العمليات تقدر تخلص بيه بالموارد المتاحة. والـ unsafe مفيش ضمان، وممكن يحصل deadlock.'},
+{q:'Why do most general-purpose operating systems simply ignore deadlock (the ostrich approach)?',
+ o:['Deadlock is assumed to be rare, and prevention or avoidance would cost performance','Deadlock is impossible in modern systems','The CPU repairs it automatically','Because mutexes cannot cause it'],
+ e:'الـ ostrich بيفترض إن الـ deadlock نادر، وتكلفة الـ prevention/avoidance (أداء وتعقيد) أعلى من فايدتها.'},
+{q:'Which are the two main ways to recover from a deadlock?',
+ o:['Terminate processes, or preempt a resource from a victim and roll it back','Add more RAM or add a second CPU','Increase the time quantum or lower priorities','Rename the resource or restart the program manually'],
+ e:'الاسترداد: إما إنهاء العمليات (كلها أو واحدة واحدة) أو سحب resource من victim وعمل rollback لنقطة آمنة.'},
+{q:'P1 holds the printer and wants the scanner, while P2 holds the scanner and wants the printer. Which Coffman condition is the “closed chain”?',
+ o:['Circular wait','Mutual exclusion','No preemption','Aging'],
+ e:'P1 بتستنى P2 وP2 بتستنى P1: سلسلة مقفولة، ودي الـ circular wait.'},
+{q:'To avoid the printer/scanner deadlock, both processes are forced to request the printer first and then the scanner. Which Coffman condition do we break?',
+ o:['Circular wait','Mutual exclusion','Hold and wait','No preemption'],
+ e:'الترتيب الثابت لطلب الموارد بيمنع تكوّن سلسلة دايرية، فبنكسر الـ circular wait. وده السبب في قاعدة «اقفل دايماً بنفس الترتيب».'},
+{q:'In the dining philosophers problem every philosopher takes the left fork first. What can happen?',
+ o:['All of them hold one fork and wait forever (deadlock)','Everyone eats at the same time','Nobody gets hungry','The table is removed'],
+ e:'لو الكل مسك الشوكة الشمال، كل واحد ماسك مورد وبيطلب التاني من جاره: hold and wait + circular wait، فيحصل deadlock.'},
+{q:'Which change prevents the dining philosophers deadlock?',hard:true,
+ o:['Allow at most 4 philosophers to sit at the table at the same time','Give every philosopher a bigger plate','Let everyone take the left fork faster','Remove all the forks'],
+ e:'لو عدد الجالسين 4 بس فمستحيل الكل يمسك شوكة وينتظر؛ واحد على الأقل هيلاقي الشوكتين. وفيه حلول تانية زي إن واحد يمسك اليمين الأول.'},
+{q:'A bounded buffer has 8 slots. What are the initial values of the semaphores empty and full?',
+ o:['empty = 8, full = 0','empty = 0, full = 8','empty = 1, full = 1','empty = 8, full = 8'],
+ e:'الـ empty بيعدّ الخانات الفاضية (في الأول 8)، والـ full بيعدّ الخانات المليانة (في الأول 0). وبنضيف mutex للوصول للـ buffer.'},
+{q:'S = 1. Process A calls wait(S), then process B calls wait(S). What happens to B?',
+ o:['B blocks, because S becomes negative','B enters the critical section too','B terminates','S stays 1'],
+ e:'A: wait → S=0 فبتدخل. B: wait → S=-1 (سالب)، فبتتبلوك لحد ما A تعمل signal وتصحّيها.'},
+{q:'A thread locks a mutex but forgets to call release() on one error path. What is the most likely result?',hard:true,
+ o:['Other threads that need the mutex wait forever, so the program looks frozen','The mutex releases itself after one second','The CPU releases it','Nothing; mutexes are always automatic'],
+ e:'من غير release، أي thread محتاج الـ mutex هيستنى للأبد، والبرنامج يبان واقف. وده السبب إن الـ monitors وlock-guards أأمن.'},
+{q:'Thread 1 locks account A then B. Thread 2 locks account B then A. What is the safest fix?',
+ o:['Make both threads lock the accounts in the same fixed order','Add a Sleep() call in both threads','Remove the locks','Run more threads'],
+ e:'اتفاق على ترتيب ثابت للقفل (مثلاً A دايماً قبل B) بيمنع الـ circular wait. الـ Sleep مش حل، بس بيقلل احتمال المشكلة.'},
+{q:'Three readers and one writer arrive at a shared file together (readers–writers problem). What is allowed?',
+ o:['The three readers can read together; the writer must wait for exclusive access','The writer and the readers all run together','Only one reader at a time','The writer goes first and the readers write too'],
+ e:'القراء مبيعدّلوش، فينفع كلهم مع بعض. أما الكاتب فلازم وصول حصري.'},
+{q:'Why are monitors considered safer than using raw semaphores?',
+ o:['Only one process is active inside a monitor and the language/compiler enforces it, so there are fewer locking mistakes','They never block','They make the CPU faster','They remove the need for any shared data'],
+ e:'الـ monitor بيطبّق الـ mutual exclusion تلقائياً (synchronized في Java مثلاً)، فمفيش نسيان لـ wait/signal.'},
+{q:'Available = 2 units of one resource. P1 holds 3 and needs 2 more. P2 holds 2 and needs 3 more. P3 holds 2 and needs 7 more. Which safe sequence exists?',hard:true,
+ o:['P1, P2, P3','P3, P2, P1','P2, P1, P3','No safe sequence exists'],
+ e:'P1 محتاجة 2 وAvailable = 2 فتخلص وترجّع 3 (Available = 5). بعدين P2 محتاجة 3 فتخلص (Available = 7). وأخيراً P3 محتاجة 7 فتخلص. الحالة safe.'},
+{q:'A RAG has a cycle, but one of the resources in the cycle has 2 instances and the second instance is held by a process outside the cycle. Is deadlock certain?',hard:true,
+ o:['No, because that process may finish and release the second instance','Yes, every cycle is a deadlock','Yes, because of circular wait only','No, because the graph is always safe'],
+ e:'مع الـ multiple instances الـ cycle معناها ممكن بس. لو العملية اللي برا الـ cycle خلّصت ورجّعت instance فالدايرة ممكن تتكسر.'},
+{q:'Four cars arrive at a crossroads and each waits for the car on its right to move first. Which Coffman condition matches this best?',
+ o:['Circular wait','Mutual exclusion','Aging','Paging'],
+ e:'كل عربية بتستنى اللي على يمينها، فسلسلة دايرية مقفولة. ده تشبيه واقعي للـ circular wait.'}
+];
+Q.l6=[
+{q:'Why did CPU designers move from one fast core to many cores?',
+ o:['Clock speed stopped rising because heat and power grow faster than speed (the power wall)','Because RAM became free','Because programs stopped using memory','Because operating systems need many users'],
+ e:'الـ power wall: السرعة مبقتش تزيد بسهولة بسبب الحرارة والطاقة. فالأداء بقى بيجي من تشغيل threads كتير بالتوازي.'},
+{q:'Which statement correctly describes a parallel (multiprocessor) system compared with a distributed system?',
+ o:['Processors share physical memory and one OS instance (tightly coupled)','Each node has its own OS and communicates by messages','It always uses the internet','It never shares memory'],
+ e:'الـ Parallel: معالجات بتشارك الـ physical memory، وtightly-coupled، وOS واحد. الـ Distributed: كل node له ذاكرته وOS وبيتواصلوا برسائل على شبكة.'},
+{q:'What is a multicore processor?',
+ o:['A single chip (die) with two or more independent cores, usually with private L1/L2 caches','Two separate computers connected by a cable','One core running two programs only','A cache that is shared by the network'],
+ e:'الـ multicore: chip واحد فيه أكتر من core، وكل core ليه L1/L2 خاص، وغالباً L3 مشترك. أما الـ multiprocessor التقليدي فـ chips منفصلة.'},
+{q:'What is the difference between SMP and AMP?',
+ o:['In SMP one OS image runs tasks on any CPU; in AMP CPUs have different roles (often a main CPU controls others)','SMP has one CPU; AMP has two','SMP is for embedded systems; AMP is for PCs','There is no difference'],
+ e:'الـ SMP: OS واحد يشغّل أي task على أي CPU (PCs والـ servers). الـ AMP: لكل CPU دور، وفيه CPU رئيسي (embedded systems).'},
+{q:'In UMA, what is true about memory access?',
+ o:['Every core has the same latency to any memory location, but the shared bus can become a bottleneck','Each core has a fast local memory and a slow remote memory','Memory is accessed only through the network','Latency depends on the program'],
+ e:'الـ UMA: نفس الزمن لأي عنوان، وبسيط للبرمجة، لكن الـ bus المشترك بيزحم لما الـ cores تكتر.'},
+{q:'Which description matches NUMA?',
+ o:['Each node has fast local memory and slower remote memory reached through an interconnect','All cores access memory with equal latency','There is no shared address space','Each core has no cache'],
+ e:'الـ NUMA: كل node ليه local memory سريعة، والـ remote بتعدّي على interconnect فأبطأ.'},
+{q:'Which pair is matched correctly?',
+ o:['Processor affinity: keep a thread on the same CPU. Memory affinity: place memory near the CPU that uses it.','Processor affinity: place memory near the CPU. Memory affinity: keep a thread on one CPU.','Both mean the same thing.','Both are used only in UMA.'],
+ e:'Processor affinity بتثبّت الـ thread على CPU معين. Memory affinity بتحط الذاكرة قريبة من الـ CPU اللي بيستخدمها أكتر.'},
+{q:'Which system type is typically used for large servers and data centers because it scales to many nodes?',
+ o:['NUMA','UMA','A single-core processor','A batch system'],
+ e:'الـ NUMA بيكبر لعدد أكبر من الـ nodes لأن مفيش bus واحد مزحوم. أما الـ UMA فمناسب للـ multicore الصغير.'},
+{q:'The cache copies data in lines of 64 bytes on x86. What does this imply?',
+ o:['Variables that sit close together can end up in the same cache line','Each variable gets its own line automatically','Caches store single bits','Only one core can have a line'],
+ e:'الداتا بتتنسخ في cache lines (مش byte-byte). فمتغيرين متجاورين ممكن يبقوا في نفس الـ line، ودي أصل مشكلة الـ false sharing.'},
+{q:'What is cache coherence?',
+ o:['A hardware mechanism that keeps shared memory locations consistent across processor caches','A way to make the cache bigger','A protocol for sending files over a network','A scheduling algorithm'],
+ e:'الـ cache coherence: ميكانيزم hardware بيضمن إن كل النسخ المتخزنة في caches مختلفة تفضل متسقة، وإن أي write يبقى مرئي لكل الـ cores.'},
+{q:'Which sentence best describes snooping vs directory coherence?',
+ o:['Snooping: caches watch coherence messages on a shared bus. Directory: a directory tracks which cores hold each line and messages go only to them.','Snooping uses a directory; directory uses a bus','Both broadcast every message to everyone','Neither needs hardware'],
+ e:'الـ Snooping: الـ caches بتراقب الـ bus (بسيط ومناسب لعدد cores قليل). الـ Directory: جدول بيحدد مين عنده نسخة، والرسائل تروح لهم بس (بيكبر أحسن).'},
+{q:'On a write, which protocol sends the new value to every cache that holds a copy?',
+ o:['Write update','Write invalidate','MESI','Padding'],
+ e:'الـ write update بيبعت القيمة الجديدة للكل. الـ write invalidate بيخلّي النسخ التانية Invalid. والـ MESI هو protocol من نوع write-invalidate.'},
+{q:'What are the four states of the MESI protocol?',
+ o:['Modified, Exclusive, Shared, Invalid','Memory, Execute, Store, Interrupt','Main, Extra, Second, Idle','Modify, Evict, Share, Insert'],
+ e:'MESI = Modified وExclusive وShared وInvalid.'},
+{q:'A cache line is in the Modified (M) state. What does this mean?',
+ o:['Only this cache has the latest data, and it is dirty (memory is stale)','The line is clean and shared by many caches','The line is unusable','The line was erased from memory'],
+ e:'الـ M: الـ line dirty وهي النسخة الوحيدة الصحيحة. الـ RAM قديمة.'},
+{q:'Core 1’s copy of a line becomes Invalid. What does “Invalid” mean?',
+ o:['The cached copy can no longer be used and must be fetched again; the data was not necessarily erased','The data was physically deleted from RAM','The core crashed','The line is now exclusive'],
+ e:'الـ Invalid معناها النسخة دي مبقتش صالحة للاستخدام ولازم تتجاب تاني، مش إن الداتا اتمسحت.'},
+{q:'Using MESI: Core 0 reads x (nobody else has it), then Core 1 reads x. What are the states?',
+ o:['Core 0: S and Core 1: S','Core 0: E and Core 1: E','Core 0: M and Core 1: I','Core 0: I and Core 1: S'],
+ e:'القراءة الأولى تعمل E (النسخة الوحيدة). لما Core 1 تقرأ بقوا الاتنين S (Shared).'},
+{q:'Core 0 and Core 1 both hold x in state S. Core 1 writes x. What are the new states?',
+ o:['Core 1: M and Core 0: I','Core 1: S and Core 0: M','Core 1: E and Core 0: S','Both M'],
+ e:'الكاتب بيبعت invalidate، فنسخة Core 0 تبقى I، ونسخة Core 1 تبقى M (dirty وهي الوحيدة).'},
+{q:'What is the difference between true sharing and false sharing?',
+ o:['True sharing: cores access the same data. False sharing: different variables in the same cache line cause unnecessary invalidations.','They are two names for the same thing','False sharing is a software bug in the OS','True sharing never needs coherence traffic'],
+ e:'True sharing: نفس المتغير فعلاً، والـ traffic لازم للصحة. False sharing: متغيرين مختلفين في نفس الـ line، والـ traffic ملوش لازمة.'},
+{q:'How does padding fix false sharing?',
+ o:['It puts each hot variable in its own cache line (for example with 64-byte alignment)','It deletes the variable','It makes the cache bigger','It makes the threads share data'],
+ e:'الـ padding/alignment بيحط كل متغير في cache line لوحده، فكتابة thread مبتبوّظش نسخة thread تاني.'},
+{q:'What does the Owned (O) state in MOESI save?',
+ o:['It lets a dirty line be shared and supplied by a cache without writing it to RAM first','It makes RAM faster','It removes all invalidations','It replaces the Exclusive state'],
+ e:'الـ O: dirty لكن Shared، والـ cache دي بتجاوب بالداتا، فمش لازم نكتب في RAM الأول. وفرها في الـ writes للـ RAM.'},
+{q:'Which NUMA policy places a page on the node of the thread that first writes it?',
+ o:['First-touch','Round robin','Write-update','Snooping'],
+ e:'الـ first-touch: الصفحة بتتحط على node الـ thread اللي كتب فيها أول مرة.'},
+{q:'Two threads update two different counters in the same struct, yet the program is much slower than expected. What is the most likely problem?',
+ o:['False sharing: both counters are in one cache line','A deadlock','Starvation','A page fault'],
+ e:'كل write بيبطّل نسخة الـ core التانية والـ line بتتنقّل (bounces) من غير سبب منطقي. الحل: padding أو تقسيم الداتا.'},
+{q:'Core 0 holds x in state E and writes x. What happens?',
+ o:['It becomes M, and no invalidation is needed because nobody else has a copy','It becomes S and invalidates everyone','It becomes I','RAM is written immediately and the state stays E'],
+ e:'الـ E معناها النسخة الوحيدة ونضيفة. فالكتابة بتحوّلها لـ M بدون ما نبعت invalidate لأن مفيش نسخ تانية.'},
+{q:'An array int counters[8] is used by 8 threads (thread i updates counters[i]). With 4-byte int and 64-byte lines, what is the risk?',hard:true,
+ o:['All 8 counters (32 bytes) can sit in one cache line, so false sharing occurs','Each counter is in a separate line, so there is no risk','The array is too big for the cache','The threads will deadlock'],
+ e:'8 × 4 = 32 byte، يعني كلهم ممكن يتحطوا في line واحدة (64B). الحل: كل counter يتحط بـ padding في line لوحده، أو كل thread يحسب counter محلي ويدمج في الآخر.'},
+{q:'A thread runs on NUMA node 1 but all its data was allocated on node 2, so it is slow. What can the OS do?',
+ o:['Move the thread to node 2 or allocate/migrate its memory to node 1 (processor/memory affinity)','Increase the clock speed','Disable the caches','Add padding to the code'],
+ e:'نقرّب الـ thread من داتاه أو العكس. ده هدف الـ processor affinity والـ memory affinity والـ NUMA awareness.'},
+{q:'A server has hundreds of cores. Why is directory-based coherence preferred over snooping?',hard:true,
+ o:['Snooping broadcasts to everyone and saturates the bus; a directory sends messages only to the cores that hold the line','Snooping is always more accurate','A directory removes the need for caches','Snooping works only on NUMA'],
+ e:'الـ broadcast على bus واحد مبيكبرش (الـ bus بيتشبع). الـ directory بيبعت للمعنيين بس، وده اللي بيخلّي الـ servers الكبيرة NUMA تكبر.'},
+{q:'Two threads only READ the same variable that sits in one cache line. Will they cause coherence problems or invalidations?',hard:true,
+ o:['No: the line can be Shared in both caches and no invalidation is needed without a write','Yes, every read invalidates the other core','Yes, reads always bounce the line','Only on UMA'],
+ e:'القراءة بس بتخلّي الـ line في حالة S عند الاتنين. الـ invalidate بيحصل عند الـ write. فالمشكلة بتظهر لما واحد على الأقل يكتب بشكل متكرر.'},
+{q:'Padding always makes a multithreaded program faster.',tf:true,a:1,o:['True','False'],
+ e:'غلط. الـ padding بيحل مشكلة الـ false sharing بس، وبيستهلك ذاكرة أكتر. ولو مفيش false sharing مش هتستفيد. وكمان الـ alignment لوحده مش بيضمن الفصل، فتحقق من الـ layout.'}
+];
+Q.l7=[
+{q:'What new question does a multiprocessor add to scheduling, compared with a uniprocessor?',
+ o:['On which CPU should a process run (and should it stay there)?','Which process has the largest file?','How many users are logged in?','Which disk to use?'],
+ e:'في الـ uniprocessor السؤال «مين يشتغل بعدين؟». في الـ multiprocessor بيتضاف «على أنهي CPU؟ وهل يفضل عليه؟».'},
+{q:'Which level of parallelism has very coarse granularity and no synchronization?',
+ o:['Independent processes (for example many users on one server)','Instruction/loop level','Thread level','SIMD'],
+ e:'العمليات المستقلة هي الأكبر (very coarse) ومفيهاش synchronization. والـ instruction/loop level هو الأدق (fine) ويحتاج synchronization عالي.'},
+{q:'Which level is fine-grained and needs a very fast interconnect?',
+ o:['Instruction/loop level (SIMD, vector units, GPUs)','Independent processes','Process level','Batch jobs'],
+ e:'الـ fine grain زي SIMD وGPUs: synchronization عالي جداً فمحتاج interconnect سريع.'},
+{q:'What is a weakness of master/slave scheduling?',
+ o:['If the master fails everything stops, and it can become a bottleneck','Every CPU needs a lock for the OS data','It can’t use more than one CPU','It never shares data'],
+ e:'في master/slave الـ master بس هو اللي بيلمس بيانات الـ OS: مفيش مشاكل sharing، لكن لو وقع كله بيقف وبيبقى bottleneck.'},
+{q:'In SMP scheduling, why are locks needed?',
+ o:['Each CPU schedules itself, so locks stop two CPUs from picking the same process','Because the CPUs have different speeds','To save memory','To avoid cache lines'],
+ e:'كل CPU بيجدول لنفسه، فلازم locks علشان اتنين ميختاروش نفس الـ process.'},
+{q:'In static (partitioned) scheduling, what is true?',
+ o:['Each CPU has its own ready queue and processes do not migrate','There is one shared queue','Migration happens at every dispatch','There is always lock contention'],
+ e:'الـ static: queue لكل CPU، من غير migration، cache affinity كويس، لكن ممكن يحصل load imbalance. أما الـ dynamic فـ queue مشتركة.'},
+{q:'What are the main disadvantages of a single queue (SQMS)?',
+ o:['Lock contention on the queue (poor scalability) and weak cache affinity','It is complex to build','CPUs can idle while work waits','It needs a load balancer'],
+ e:'الـ SQMS بسيط ومتوازن تلقائياً، لكن الـ lock على الـ queue بيقلل الـ scalability، والعمليات بتقفز بين CPUs فالـ affinity ضعيف.'},
+{q:'What are the main advantages of per-CPU queues (MQMS)?',
+ o:['It scales (no shared lock) and gives natural cache affinity','It balances load automatically','It has no disadvantages','It needs only one CPU'],
+ e:'الـ MQMS: بيكبر ومفيش lock مشترك، وaffinity طبيعي. العيب: load imbalance ومحتاج load balancer.'},
+{q:'What is the difference between soft and hard affinity?',
+ o:['Soft: the scheduler tries to keep a thread on the same CPU without a guarantee. Hard: the thread is pinned and the OS guarantees it.','Soft is guaranteed; hard is only a try','Both are the same','Soft affinity is only for GPUs'],
+ e:'Soft: محاولة بدون ضمان (الـ default في Linux). Hard: تثبيت بضمان، باستخدام taskset أو sched_setaffinity().'},
+{q:'How do push and pull migration differ?',
+ o:['Push: a periodic task moves work from busy to idle CPUs. Pull: an idle CPU takes a waiting task from a busy CPU.','Push is done by the idle CPU; pull by a periodic task','They are identical','Push is used only on NUMA'],
+ e:'Push: task دوري بيفحص الأحمال وبيزق شغل. Pull: الـ CPU الفاضي بياخد (يسحب) task من CPU مزحوم. وLinux بيستخدم الاتنين (Hybrid).'},
+{q:'What is gang scheduling?',
+ o:['Scheduling all threads of one application together on different CPUs for the same time slice','Giving the largest job the highest priority','Pinning each thread to one NUMA node','Running one thread per user'],
+ e:'الـ Gang scheduling بيشغّل كل threads التطبيق مع بعض على CPUs مختلفة، ثم يبدّل لـ gang تانية بعد الـ time slice. مناسب للـ threads اللي بتتزامن كتير.'},
+{q:'What is the main cost of gang scheduling?',
+ o:['CPUs may stay idle when a gang is smaller than the machine, and it is more complex to implement','It increases blocking on synchronization','It requires a master/slave design','It makes caches smaller'],
+ e:'لو الـ gang أصغر من عدد الـ CPUs هيبقى في CPUs فاضية، والتنفيذ معقّد.'},
+{q:'What does “makespan” mean in the load-balancing example?',
+ o:['The finish time of the last job','The time of the first job','The average waiting time','The cache size'],
+ e:'الـ makespan هو وقت انتهاء آخر job. الهدف تقليله (توازن أحسن).'},
+{q:'Five jobs A–E run on four CPUs. With processor affinity (as in the lecture example), how many jobs still migrate?',
+ o:['One job (E)','All five jobs','Four jobs','None'],
+ e:'مع الـ affinity بيفضل A–D على CPUs بتاعتهم (cache دافية)، وبس E هي اللي بتتنقل. من غير affinity كل الـ jobs بتقفز.'},
+{q:'With per-CPU queues, CPU0 runs A and C, CPU1 runs B and D. C and then A finish. What is the problem and the fix?',
+ o:['CPU0 becomes idle while CPU1 is overloaded; migrate B or D to CPU0 (pull migration)','CPU1 becomes idle; add locks','Nothing; the load is balanced','Both CPUs idle; restart the OS'],
+ e:'ده الـ load imbalance: CPU0 فاضي وCPU1 مزحوم. الحل: migration (الـ idle CPU بيسحب B أو D) أو push دوري.'},
+{q:'Jobs of length 4, 5, 6, 7 arrive in this order on 2 CPUs. The greedy rule gives each job to the least-loaded CPU. What is the makespan?',hard:true,
+ o:['12','11','10','14'],
+ e:'4→CPU1 (4). 5→CPU2 (5). 6→CPU1 (10). 7→CPU2 (12). الـ makespan = 12. لو رتّبنا الأطول الأول (7,6,5,4) هيبقى 11 وهو الأفضل (المجموع 22).'},
+{q:'Same jobs (4, 5, 6, 7) on 2 CPUs, but now the longest job goes first (7, 6, 5, 4) with the greedy rule. What is the makespan?',hard:true,
+ o:['11','12','10','13'],
+ e:'7→CPU1، 6→CPU2، 5→CPU2 (11)، 4→CPU1 (11). الاتنين 11، وده أحسن من 12. وبالحساب: المجموع 22 على CPU اتنين = 11.'},
+{q:'Why can load balancing make a program slower?',hard:true,
+ o:['A migration throws away a warm cache and may move the thread to a different NUMA node','It increases the clock speed too much','It deletes the thread’s memory','It forces hard affinity'],
+ e:'كل migration بتضيّع الـ cache الدافية، وممكن تنقل الـ thread بعيد عن ذاكرته (NUMA). فلازم نعمل migration لما الـ imbalance يكلف أكتر.'},
+{q:'Why does Linux balance more often between SMT siblings than between NUMA nodes?',hard:true,
+ o:['Moving between SMT siblings is cheap (they share caches), but moving across NUMA nodes is expensive','SMT siblings are far away from each other','NUMA nodes share all caches','Linux can’t move threads across NUMA'],
+ e:'الـ SMT siblings على نفس الـ core وبيشاركوا caches، فالنقل رخيص. بين الـ NUMA nodes النقل غالي (cache + remote memory)، فبنوازن أقل.'},
+{q:'A 4-thread app and two 1-thread apps run on 4 CPUs with equal time slices (3 slices). What fraction of CPU time is wasted? What if the two 1-thread apps form one gang?',hard:true,
+ o:['50% wasted; with one gang of two, it drops to 25%','25% wasted; with one gang it drops to 0%','75% wasted; with one gang it stays 75%','0% wasted in both'],
+ e:'من غير gang: 3 slices، الاستخدام (4+1+1)/12 = 50%، يعني ضايع 50%. لو الاتنين gang واحدة: slice للـ 4-thread (4/4) وslice للـ gang (2/4)، الاستخدام 6/8 = 75% يعني ضايع 25%.'},
+{q:'A parallel simulation has 64 threads that synchronize every few milliseconds. Which scheduling idea helps most?',
+ o:['Gang scheduling','Static scheduling with one queue','Master/slave scheduling','Lowering the time quantum'],
+ e:'لو الـ threads بتتزامن كتير، لازم تشتغل مع بعض؛ لو واحد مش شغال الباقي هيستنى. فالـ gang scheduling أنسب.'},
+{q:'100 users run independent programs on one server. Which granularity of parallelism is this?',
+ o:['Independent processes: very coarse grain with no synchronization','Instruction/loop level','Thread level with high synchronization','Fine grain with a fast interconnect'],
+ e:'برامج مستقلة كل واحد لوحده = independent processes، أكبر grain ومن غير synchronization.'},
+{q:'The RR, priority and MLFQ algorithms from the single-CPU lectures can still be used on each CPU in an SMP system.',tf:true,a:0,o:['True','False'],
+ e:'صح. بنفترض SMP: معالجات متطابقة وOS واحد، والخوارزميات القديمة بتشتغل على كل CPU، ويتضاف سؤال «أنهي CPU».'},
+{q:'Which are the evaluation criteria mentioned for multiprocessor scheduling?',
+ o:['Starvation, overhead, contention and latency','Color, size, price and weight','Compile time and disk size','Only CPU utilization'],
+ e:'Starvation (threads أكتر من CPUs)، Overhead (synchronization وmigration)، Contention (shared queues وlocks)، Latency (الاتصال بين CPUs).'},
+{q:'A latency-critical thread must always keep its cache warm on core 2. Which option is best?',
+ o:['Hard affinity (pin the thread, for example with taskset)','Soft affinity only','Push migration','Gang scheduling'],
+ e:'عايزين ضمان إنه يفضل على core 2: hard affinity (taskset/sched_setaffinity). الـ soft مجرد محاولة.'},
+{q:'The lecture rule says to migrate a task only when …',
+ o:['the imbalance costs more than the lost cache and memory locality','a CPU becomes idle for one tick','the thread uses hard affinity','the queue has more than two tasks'],
+ e:'كل migration ليها تمن (cache + locality). فبنهاجر بس لما تمن الـ imbalance أكبر. ولذلك فيه threshold.'}
+];
+
+E.sd=[
+{q:'Define a race condition. Trace count++ executed by two threads when count starts at 5, show how the final value can be 6 instead of 7, and explain how a mutex fixes it.',
+ a:`<h5>الإجابة النموذجية</h5><ul>
+<li><b>التعريف:</b> <span class="en">race condition</span> هي لما نتيجة البرنامج تعتمد على ترتيب تنفيذ threads بتشارك نفس الـ data من غير synchronization.</li>
+<li><b>السبب:</b> <span class="en">count++</span> مش خطوة واحدة، دي <span class="en">load, add, store</span>.</li>
+<li><b>الـ trace:</b> A: register = count (5) → A: register = 6 → <b>B: register = count (5)</b> → B: register = 6 → A: count = 6 → B: count = 6. النتيجة <b>6</b> بدل 7 (ضاع update).</li>
+<li><b>الحل:</b> نحط count++ جوه <span class="en">critical section</span> محمية بـ mutex: <span class="en">acquire()</span> قبل و<span class="en">release()</span> بعد. فالـ thread التاني مش هيقرأ غير بعد ما الأول يكتب، والنتيجة 7.</li></ul>`},
+{q:'The critical-section problem has three requirements. Explain each one, and for each requirement describe a scenario in which a bad solution would violate it.',
+ a:`<h5>الإجابة النموذجية</h5><ul>
+<li><b class="en">Mutual Exclusion:</b> واحد بس جوه الـ critical section. <i>انتهاك:</i> لو الـ lock مش atomic ودخل thread اتنين مع بعض فيحصل lost update.</li>
+<li><b class="en">Progress:</b> لو الـ section فاضي فقرار مين يدخل ميتأجلش للأبد، ومحدش برا ممنوع يقرر. <i>انتهاك:</i> الحل بيخلي الدخول بالدور الصارم، فلو thread مش عايز يدخل، التاني يستنى للأبد مع إن الـ section فاضي.</li>
+<li><b class="en">Bounded Waiting:</b> حد أقصى لعدد المرات اللي غيرك يدخل قبل ما العملية المنتظرة تدخل. <i>انتهاك:</i> thread سريع بيدخل كل مرة ويسبق thread منتظر، فالمنتظر بيتجوّع (starvation).</li>
+<li><b>الهيكل:</b> <span class="en">entry section → critical section → exit section → remainder section</span>.</li></ul>`},
+{q:'Compare mutex, binary semaphore, counting semaphore and monitor. Then choose the right tool for (a) protecting one shared counter, (b) a pool of 3 database connections, (c) a Java class where methods must not run together. Justify each choice.',
+ a:`<h5>الإجابة النموذجية</h5>
+<div class="scroll"><table class="tbl ltr"><tr><th>Tool</th><th>Idea</th><th>Owner?</th></tr>
+<tr><td>Mutex</td><td>acquire() / release() around the critical section</td><td>Yes (only the owner releases)</td></tr>
+<tr><td>Binary semaphore</td><td>Value 0 or 1, like a mutex</td><td>No</td></tr>
+<tr><td>Counting semaphore</td><td>Controls N identical resources</td><td>No</td></tr>
+<tr><td>Monitor</td><td>Only one process active inside; compiler enforces it; condition variables wait/signal</td><td>Built into the language</td></tr></table></div>
+<ul><li><b>(a)</b> عدّاد واحد مشترك: <b class="en">mutex</b> (مورد واحد وله owner واضح).</li>
+<li><b>(b)</b> 3 connections: <b class="en">counting semaphore</b> مبدوء بـ 3.</li>
+<li><b>(c)</b> Java: <b class="en">monitor</b> (<span class="en">synchronized</span>) لأن اللغة بتطبّق الـ mutual exclusion تلقائياً وبتقلل الأخطاء.</li></ul>`},
+{q:'Explain deadlock using the printer/scanner example. List the four Coffman conditions, then state which condition is broken by each of these ideas: (a) locking in a fixed order, (b) allowing the OS to take a resource from a process, (c) requesting all resources at once.',
+ a:`<h5>الإجابة النموذجية</h5><ul>
+<li><b>المثال:</b> P1 ماسكة الطابعة وعايزة الـ scanner، وP2 ماسكة الـ scanner وعايزة الطابعة: الاتنين بيستنوا للأبد.</li>
+<li><b>شروط Coffman:</b> <span class="en">Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait</span>، ولازم الأربعة مع بعض.</li>
+<li><b>(a)</b> الترتيب الثابت يكسر <b class="en">Circular Wait</b>.</li>
+<li><b>(b)</b> سحب الـ resource بالقوة يكسر <b class="en">No Preemption</b> (preemption + rollback).</li>
+<li><b>(c)</b> طلب كل الموارد مرة واحدة يكسر <b class="en">Hold and Wait</b> (العملية متمسكش مورد وهي بتطلب غيره).</li>
+<li>كسر شرط واحد يكفي لمنع الـ deadlock (<span class="en">prevention</span>).</li></ul>`},
+{q:'Draw (describe) a resource-allocation graph with P1, P2, R1, R2 that shows a deadlock. Explain the meaning of assignment and request edges, and explain why a cycle does not always mean deadlock.',hard:true,
+ a:`<h5>الإجابة النموذجية</h5><ul>
+<li><b>الرسم:</b> R1 → P1 (assignment: R1 ماسك بيها P1)، R2 → P2 (assignment)، P1 ⇢ R2 (request)، P2 ⇢ R1 (request). فيه cycle: P1 → R2 → P2 → R1 → P1.</li>
+<li><b>Assignment edge:</b> سهم متصل من resource لـ process (المورد محجوز).</li>
+<li><b>Request edge:</b> سهم متقطع من process لـ resource (بتنتظره).</li>
+<li><b>الـ cycle:</b> لو كل resource ليه instance واحد فالـ cycle = <b>deadlock أكيد</b>.</li>
+<li>لو في instances متعددة، فالـ cycle <b>ممكن</b> بس. مثلاً لو instance تاني ماسك بيه process برا الـ cycle، وبعدين رجّعه، فالدايرة تتكسر.</li></ul>`},
+{q:'Available = 2. Three processes hold/need one resource type: P1 holds 3, needs 2 more; P2 holds 2, needs 3 more; P3 holds 2, needs 7 more. Is the state safe? Show the safe sequence, then compare the four ways to handle deadlock (prevention, avoidance, detection and recovery, ostrich) with one example for each.',hard:true,
+ a:`<h5>الإجابة النموذجية</h5><ul>
+<li><b>الحل:</b> Available = 2. P1 محتاجة 2 ≤ 2 فتخلص وترجّع 3 → Available = 5. P2 محتاجة 3 ≤ 5 فتخلص وترجّع 2 → Available = 7. P3 محتاجة 7 ≤ 7 فتخلص. <b>الحالة Safe</b> والتسلسل <b>P1, P2, P3</b>.</li>
+<li><b>Prevention:</b> نكسر شرط Coffman بالتصميم، مثال: ترتيب ثابت للقفل.</li>
+<li><b>Avoidance:</b> نفحص كل طلب ونفضل في safe state، مثال: <span class="en">Banker algorithm</span>.</li>
+<li><b>Detection &amp; Recovery:</b> نسيب الـ deadlock يحصل ونكتشفه بـ graph algorithm ثم نسترد (إنهاء العمليات أو preemption + rollback).</li>
+<li><b>Ignore (Ostrich):</b> نفترض إنه نادر. مستخدم في معظم الـ OS العامة (Windows وLinux) لأن تكلفة الباقي عالية.</li></ul>`}
+];
+E.l6=[
+{q:'Explain why the industry moved to multicore processors. Then compare (a) parallel vs distributed systems, (b) multiprocessor chips vs multicore chips, and (c) SMP vs AMP.',
+ a:`<h5>الإجابة النموذجية</h5><ul>
+<li><b>ليه multicore؟</b> الـ <span class="en">power wall</span>: السرعة مبقتش تزيد لأن الحرارة والطاقة بيزيدوا أسرع من السرعة. فالأداء بيجي من تشغيل threads كتير بالتوازي. والمشكلة الجديدة: الـ cores بتشارك الذاكرة لكن لكل core caches خاصة.</li>
+<li><b>Parallel vs Distributed:</b> الـ parallel: معالجات بتشارك physical memory، tightly-coupled، OS واحد، الهدف زيادة throughput. الـ distributed: أجهزة مستقلة، loosely-coupled، رسائل على شبكة، كل node له OS، الهدف مشاركة الموارد وscalability وfault tolerance.</li>
+<li><b>Multiprocessor vs Multicore:</b> الأول CPUs على chips منفصلة وتتصل بـ system bus. التاني cores على die واحدة، كل core بـ L1/L2 خاص وL3 مشترك غالباً.</li>
+<li><b>SMP vs AMP:</b> SMP: OS واحد، أي task على أي CPU (PCs وservers). AMP: كل CPU له دور، وغالباً main processor بيتحكم (embedded).</li></ul>`},
+{q:'Compare UMA and NUMA (latency, scalability, programming model, OS scheduling, typical use). A thread runs on node 1 but its memory was allocated on node 2. Explain the problem and the OS tools that can solve it.',
+ a:`<h5>الإجابة النموذجية</h5>
+<div class="scroll"><table class="tbl ltr"><tr><th>Aspect</th><th>UMA</th><th>NUMA</th></tr>
+<tr><td>Latency</td><td>Equal for all CPUs</td><td>Local fast, remote slow</td></tr>
+<tr><td>Scalability</td><td>Limited (bus contention)</td><td>Higher</td></tr>
+<tr><td>Programming</td><td>Simpler</td><td>Needs locality-aware placement</td></tr>
+<tr><td>OS scheduling</td><td>Any core is equal</td><td>Prefer the home node</td></tr>
+<tr><td>Typical use</td><td>Small multicore desktops/laptops</td><td>Large servers and data centers</td></tr></table></div>
+<ul><li><b>المشكلة:</b> كل access بيعدّي على الـ interconnect لذاكرة node 2، فبطيء (remote access).</li>
+<li><b>الحلول:</b> <span class="en">Processor affinity</span> (ثبّت الـ thread على node واحد)، <span class="en">Memory affinity</span> (حط الذاكرة جنب الـ CPU اللي بيستخدمها)، <span class="en">First-touch</span> (الصفحة تتحط على node أول thread يكتب فيها)، وتجنب نقل الـ thread بعيد عن داتاه.</li></ul>`},
+{q:'Explain the cache coherence problem using int x = 10 and two cores. Then compare snooping vs directory coherence and write-invalidate vs write-update.',
+ a:`<h5>الإجابة النموذجية</h5><ul>
+<li><b>المشكلة:</b> Core 0 وCore 1 كل واحد عنده نسخة من x = 10 في الـ cache الخاص. لو Core 0 غيّر x لـ 20 ومحدّش حدّث نسخة Core 1، فـ Core 1 هيقرأ 10 القديمة، والبرنامج يتصرف غلط.</li>
+<li><b>الحل:</b> <span class="en">cache coherence</span>: ميكانيزم hardware يضمن إن أي write يبقى مرئي لكل الـ cores.</li>
+<li><b>Snooping:</b> الـ caches بتراقب الرسائل على shared bus. بسيط ومناسب لعدد cores قليل. <b>Directory:</b> جدول بيحدد مين عنده نسخة من كل line، والرسائل تروح لهم بس. بيكبر أحسن.</li>
+<li><b>Write invalidate:</b> الكاتب بياخد ownership وبيخلّي النسخ التانية Invalid (MESI منهم). <b>Write update:</b> بيبعت القيمة الجديدة لكل cache فيها نسخة.</li>
+<li>الـ snooping/directory = إزاي الرسائل توصل. والـ invalidate/update = إيه اللي يحصل للنسخ التانية.</li></ul>`},
+{q:'Trace the MESI states of Core 0 and Core 1 for variable x for this sequence: (1) Core 0 reads x, (2) Core 1 reads x, (3) Core 1 writes x, (4) Core 0 reads x, (5) Core 0 writes x. Start with both caches Invalid.',
+ a:`<h5>الإجابة النموذجية</h5>
+<div class="scroll"><table class="tbl ltr"><tr><th>Step</th><th>Core 0</th><th>Core 1</th><th>What happens</th></tr>
+<tr><td>1. C0 reads</td><td>E</td><td>I</td><td>Loaded from RAM, nobody else has it</td></tr>
+<tr><td>2. C1 reads</td><td>S</td><td>S</td><td>Line is shared</td></tr>
+<tr><td>3. C1 writes</td><td>I</td><td>M</td><td>Invalidate sent; C1 holds the only (dirty) copy</td></tr>
+<tr><td>4. C0 reads</td><td>S</td><td>S</td><td>C1 supplies the data; RAM updated</td></tr>
+<tr><td>5. C0 writes</td><td>M</td><td>I</td><td>Invalidate sent; C0 holds the only copy</td></tr></table></div>
+<p>لاحظ إن الـ line بتتنقّل بين الـ cores كل ما حد يكتب، وده أصل الـ <span class="en">bouncing</span>.</p>`},
+{q:'Two threads each increment their own counter 100 million times, but the program is much slower than a single thread. (a) Explain what is happening. (b) Give two ways to fix it. (c) Decide True/False and justify: “Padding always speeds up multithreaded programs.”',hard:true,
+ a:`<h5>الإجابة النموذجية</h5><ul>
+<li><b>(a)</b> <span class="en">False sharing</span>: العدّادين متغيرين مختلفين لكن في نفس الـ <span class="en">cache line</span> (64B). كل write بيبطّل نسخة الـ core التاني، فالـ line بتتنقل وتحصل cache misses، رغم إن مفيش مشاركة منطقية.</li>
+<li><b>(b)</b> <b>Padding/alignment</b> (<span class="en">_Alignas(64)</span>) فكل counter في line لوحده، أو <b>Partitioning</b>: كل thread يحسب counter محلي ويدمجوا في الآخر.</li>
+<li><b>(c) False.</b> الـ padding بيحل مشكلة الـ false sharing بس، وبيستهلك ذاكرة أكتر. لو مفيش false sharing مفيش فايدة. وكمان الـ alignment لوحده مش بيضمن الفصل، فنراجع الـ struct layout. وحجم الـ line 64 byte شائع مش ثابت.</li>
+<li><b>الفرق:</b> true sharing بيشارك داتا فعلاً (والـ traffic لازم)، false sharing بيشارك line بس.</li></ul>`}
+];
+E.l7=[
+{q:'Describe the four levels of granularity of parallelism (independent processes, process level, thread level, instruction/loop level). For each, give an example and the amount of synchronization it needs.',
+ a:`<h5>الإجابة النموذجية</h5>
+<div class="scroll"><table class="tbl ltr"><tr><th>Level</th><th>Grain</th><th>Example</th><th>Synchronization</th></tr>
+<tr><td>Independent processes</td><td>Very coarse</td><td>Many users on one server</td><td>None</td></tr>
+<tr><td>Process level</td><td>Coarse</td><td>Related processes of one job</td><td>Low</td></tr>
+<tr><td>Thread level</td><td>Medium</td><td>Threads of one application</td><td>High, set by the programmer</td></tr>
+<tr><td>Instruction / loop level</td><td>Fine</td><td>SIMD, vector units, GPUs</td><td>Very high, needs fast interconnect</td></tr></table></div>
+<p>كل ما الـ grain يبقى أدق، الـ synchronization بيزيد ومحتاج اتصال أسرع بين المعالجات.</p>`},
+{q:'Compare single-queue (SQMS) and multi-queue (MQMS) multiprocessor scheduling. Which scales better and why? Describe the load-imbalance problem in MQMS and three ways to fix it.',
+ a:`<h5>الإجابة النموذجية</h5><ul>
+<li><b class="en">SQMS:</b> queue واحدة. المزايا: بسيط ومتوازن تلقائياً. العيوب: lock على الـ queue (scalability ضعيفة) وaffinity ضعيف (العمليات بتقفز بين CPUs).</li>
+<li><b class="en">MQMS:</b> queue لكل CPU. المزايا: بيكبر (مفيش shared lock) وaffinity طبيعي. العيب: load imbalance ومحتاج load balancer.</li>
+<li><b>الأفضل في الـ scalability:</b> <b>MQMS</b>، لأن مفيش lock مشترك يستنوه كل الـ CPUs.</li>
+<li><b>مشكلة الـ imbalance:</b> مثلاً CPU0 فيه A وC وCPU1 فيه B وD. لما C وA يخلّصوا، CPU0 يفضى وCPU1 مزحوم (B وD بياخدوا نص الوقت).</li>
+<li><b>الحلول:</b> <b>Push migration</b> (task دوري بيزق شغل لـ CPU خفيف)، <b>Pull migration</b> (الـ CPU الفاضي يسحب task)، و<b>Hybrid</b> (Linux: الاتنين، مع scheduling domains).</li></ul>`},
+{q:'Compare soft and hard processor affinity. A latency-critical thread and a batch job share an 8-core machine. Which affinity would you use for each and why? When should the OS still migrate a thread despite affinity?',
+ a:`<h5>الإجابة النموذجية</h5><ul>
+<li><b>Soft affinity:</b> الـ scheduler بيحاول يخلّي الـ thread على نفس CPU من غير ضمان (default في Linux).</li>
+<li><b>Hard affinity:</b> الـ thread متثبّت على CPUs معيّنة بضمان من الـ OS (<span class="en">taskset</span> أو <span class="en">sched_setaffinity()</span>).</li>
+<li><b>الـ latency-critical thread:</b> hard affinity، علشان الـ cache يفضل دافي وزمن الاستجابة يبقى ثابت.</li>
+<li><b>الـ batch job:</b> soft affinity، علشان الـ scheduler يقدر يوازن الحمل.</li>
+<li><b>الـ Migration رغم الـ affinity:</b> لو الـ imbalance أغلى من خسارة الـ cache والـ locality. القاعدة: «هاجر بس لما تمن الـ imbalance يكون أكبر من تمن الـ cache والـ memory locality» (وفيه threshold علشان نتفادى الـ migrations الملهاش لازمة).</li></ul>`},
+{q:'Explain gang scheduling, its benefits and costs. A 4-thread application and two 1-thread applications run on 4 CPUs with equal time slices. Calculate the wasted CPU time (a) without gang scheduling and (b) if the two 1-thread applications form one gang.',hard:true,
+ a:`<h5>الإجابة النموذجية</h5><ul>
+<li><b>الفكرة:</b> نشغّل كل threads التطبيق مع بعض على CPUs مختلفة، وبعد الـ time slice نبدّل لـ gang تانية. مناسب لو الـ threads بتتزامن كتير.</li>
+<li><b>الفوايد:</b> blocking أقل على الـ synchronization، وcontext switches أقل (قرار واحد يجدول threads كتير).</li>
+<li><b>التكلفة:</b> CPUs فاضية لو الـ gang أصغر من الجهاز، وتعقيد في التنفيذ.</li>
+<li><b>(a) من غير gang:</b> 3 slices على 4 CPUs = 12 وحدة. المستخدم: 4 + 1 + 1 = 6. الضايع = 6/12 = <b>50%</b>.</li>
+<li><b>(b) مع gang للـ 1-thread apps:</b> slice للتطبيق الكبير (4/4) وslice للـ gang (2/4) = 8 وحدات، المستخدم 6. الضايع = 2/8 = <b>25%</b>.</li></ul>`},
+{q:'Jobs of length 4, 5, 6 and 7 arrive in this order and are scheduled on 2 CPUs using the greedy rule “give the next job to the least-loaded CPU”. (a) Find the makespan. (b) Sort the jobs longest-first and repeat. (c) What is the best possible makespan and why? (d) Why does Linux balance more often between SMT siblings than between NUMA nodes?',hard:true,
+ a:`<h5>الإجابة النموذجية</h5><ul>
+<li><b>(a) الترتيب 4,5,6,7:</b> 4→CPU1 (4)، 5→CPU2 (5)، 6→CPU1 (10)، 7→CPU2 (12). الـ makespan = <b>12</b>.</li>
+<li><b>(b) الأطول الأول 7,6,5,4:</b> 7→CPU1، 6→CPU2، 5→CPU2 (11)، 4→CPU1 (11). الـ makespan = <b>11</b>.</li>
+<li><b>(c) الأفضل:</b> المجموع 4+5+6+7 = 22، على 2 CPUs = 11. فـ <b>11</b> هو الأمثل (الترتيب الأطول أولاً حقق الحد الأدنى هنا).</li>
+<li><b>(d)</b> الـ SMT siblings على نفس الـ core وبيشاركوا caches، فالنقل بينهم رخيص. أما بين NUMA nodes فالنقل بيضيّع الـ cache ويبعّد الـ thread عن ذاكرته (remote access)، فبنوازن أقل.</li></ul>`}
+];
+
 /* ===================== WIDGET DATA ===================== */
 const PICK={
 types:[
@@ -1020,6 +1482,42 @@ STEPS.mlfq=[
  {t:'4) t = 10–14: P2 finishes',d:'P2 محتاجة 4 ms بس (أقل من q=8) فخلصت عند 14 من غير ما تتنزّل.',c:[['P1','waiting in Q1','idle'],['P2','finished at 14','run']]},
  {t:'5) t = 14–28: P1 returns in Q1',d:'P1 كملت في Q1 لمدة 14 ms. مجموع وقتها في Q1 بقى 16 (= الـ quantum) فاتنزّلت لـ Q2.',c:[['P1','Q1 → Q2 (11 ms left)','busy'],['P2','done','idle']]},
  {t:'6) t = 28–39: P1 finishes in Q2',d:'Q2 هي FCFS، فـ P1 كمّلت الـ 11 ms الباقية وخلصت عند 39.',c:[['P1','finished at 39','run'],['P2','done','idle']]}
+];
+
+PICK.sync=[
+ {n:'Critical section',h:`<p>الكود اللي بيوصل للـ shared data. الهيكل: <span class="en">entry → critical → exit → remainder</span>.</p><p><span class="tag g">Mutual Exclusion</span> واحد بس جوه. <span class="tag g">Progress</span> القرار ميتأجلش للأبد. <span class="tag g">Bounded Waiting</span> حد أقصى للانتظار.</p>`},
+ {n:'Mutex',h:`<p><b class="en">acquire()</b> قبل الـ critical section و<b class="en">release()</b> بعدها. <b>له owner</b>: اللي قفله هو اللي يفتحه.</p>`},
+ {n:'Semaphores',h:`<p><b class="en">Binary:</b> قيمته 0 أو 1، زي الـ mutex بس من غير owner.</p><p><b class="en">Counting:</b> بيتحكم في N موارد متطابقة (مثلاً 3 database connections).</p><p><b class="en">wait</b> بتنقّص وبتبلوك لو سالب. <b class="en">signal</b> بتزوّد وبتصحّي منتظر.</p>`},
+ {n:'Classic problems',h:`<p><b class="en">Producer–Consumer:</b> bounded buffer، semaphores: empty وfull وmutex.</p><p><b class="en">Readers–Writers:</b> قراء كتير مع بعض، لكن الكاتب حصري.</p><p><b class="en">Dining Philosophers:</b> لو الكل أخد الشمال الأول يحصل deadlock.</p>`},
+ {n:'Monitors',h:`<p>أداة high-level: واحد بس نشط جواها، والـ compiler بيطبّق ده. بتستخدم <b class="en">condition variables</b> (wait/signal) للانتظار على شرط.</p><p>في الواقع: <span class="en">synchronized</span> في Java، <span class="en">threading.Lock</span> في Python، <span class="en">std::mutex</span> في C++. والقفل الغلط بيسبب deadlock، فاقفل بترتيب ثابت.</p>`}
+];
+PICK.dl=[
+ {n:'Prevention',h:`<p>نخلّي شرط من Coffman مستحيل بالتصميم. مثال: ترتيب ثابت لطلب الموارد (يكسر circular wait).</p>`},
+ {n:'Avoidance',h:`<p>نفحص كل طلب ونفضل في <b>safe state</b>. مثال: <span class="en">Banker algorithm</span>.</p><p><b>Safe:</b> في ترتيب كل العمليات تخلص بيه. <b>Unsafe:</b> مفيش ضمان وممكن deadlock.</p>`},
+ {n:'Detection & Recovery',h:`<p>نسيب الـ deadlock يحصل ونكتشفه بـ graph algorithm ثم نسترد: <b>إنهاء العمليات</b> (كلها أو واحدة واحدة) أو <b>preemption + rollback</b> لـ victim.</p>`},
+ {n:'Ignore (Ostrich)',h:`<p>نفترض إنه نادر. مستخدم في معظم الـ OS العامة لأن تكلفة الباقي أعلى.</p>`}
+];
+PICK.mp=[
+ {n:'Parallel vs Distributed',h:`<p><b class="en">Parallel:</b> معالجات بتشارك physical memory، tightly-coupled، OS واحد، الهدف throughput.</p><p><b class="en">Distributed:</b> أجهزة مستقلة، loosely-coupled، رسائل على شبكة، كل node له OS، الهدف resource sharing وscalability وfault tolerance.</p>`},
+ {n:'Multiprocessor vs Multicore',h:`<p><b>Multiprocessor:</b> CPUs على chips منفصلة وبتتصل بـ system bus وتشارك main memory.</p><p><b>Multicore:</b> cores على die واحدة، كل core ليه L1/L2، وفيه L3 مشترك وmemory controller.</p>`},
+ {n:'SMP vs AMP',h:`<p><b class="en">SMP:</b> OS واحد وأي task على أي CPU (PCs وservers).</p><p><b class="en">AMP:</b> CPU رئيسي بيتحكم وباقي المعالجات لهم مهام معينة (embedded).</p>`},
+ {n:'UMA vs NUMA',h:`<p><b class="en">UMA:</b> نفس الـ latency، بسيط، لكن الـ bus بيزحم. للـ multicore الصغير.</p><p><b class="en">NUMA:</b> local سريع وremote بطيء، بيكبر أحسن، محتاج locality. للـ servers الكبيرة.</p>`},
+ {n:'Affinity & First-touch',h:`<p><b class="en">Processor affinity:</b> نثبّت الـ thread على CPU أو مجموعة CPUs.</p><p><b class="en">Memory affinity:</b> نحط الذاكرة قريبة من الـ CPU اللي بيستخدمها.</p><p><b class="en">First-touch:</b> الصفحة بتتحط على node أول thread يكتب فيها.</p>`}
+];
+PICK.coh=[
+ {n:'Snooping',h:`<p>كل cache بيراقب رسائل الـ coherence على bus مشترك. الكاتب بيطلب write permission والنسخ التانية بتتبطّل. <span class="tag g">بسيط</span> <span class="tag r">الـ bus بيتشبع مع cores كتير</span></p>`},
+ {n:'Directory',h:`<p>جدول بيحدد مين عنده نسخة من كل line، والرسائل بتروح للمعنيين بس. <span class="tag g">بيكبر أحسن</span> وبيتستخدم في الـ NUMA servers الكبيرة.</p>`},
+ {n:'Write Invalidate',h:`<p>الكاتب بياخد ownership وبيخلّي النسخ التانية <b>Invalid</b> (معناها: متتستخدمش وتتجاب تاني، مش إن الداتا اتمسحت). MESI منهم.</p>`},
+ {n:'Write Update',h:`<p>الكتابة بتبعت القيمة الجديدة لكل cache فيها نسخة، فالنسخ بتفضل Valid وبتتحدّث.</p>`},
+ {n:'MOESI / MESIF',h:`<p><b class="en">Owned (O):</b> dirty لكن Shared، والـ cache دي بتجاوب بالداتا، فمش لازم نكتب في RAM. (MOESI: AMD)</p><p><b class="en">Forward (F):</b> sharer واحد بيجاوب على الطلبات. (MESIF: Intel)</p>`}
+];
+PICK.ms=[
+ {n:'3 Questions',h:`<p><b>1) أنهي CPU؟</b> (مين بيجدول، static ولا dynamic) · <b>2) أنهي process بعدين؟</b> (SQMS ولا MQMS، affinity، load balancing) · <b>3) الـ threads على كل CPU؟</b> (gang scheduling).</p>`},
+ {n:'Granularity',h:`<p>Independent processes (very coarse، من غير sync) ← Process level (coarse) ← Thread level (medium) ← Instruction/loop level (fine، SIMD/GPUs، sync عالي).</p>`},
+ {n:'Master/Slave vs SMP',h:`<p><b>Master/Slave:</b> الـ master بس بيلمس بيانات الـ OS، لو وقع كله بيقف وبيبقى bottleneck.</p><p><b>SMP:</b> كل CPU بيجدول لنفسه، ولازم locks علشان اتنين ميختاروش نفس الـ process.</p>`},
+ {n:'Static vs Dynamic',h:`<p><b>Static:</b> queue لكل CPU، من غير migration، affinity كويس، قد يحصل imbalance.</p><p><b>Dynamic:</b> queue مشتركة، migration ممكنة، توازن تلقائي، لكن lock contention وaffinity ضعيف.</p>`},
+ {n:'Push / Pull / Hybrid',h:`<p><b>Push:</b> task دوري بيزق شغل من CPU مزحوم لخفيف.</p><p><b>Pull:</b> CPU فاضي بيسحب task من أزحم CPU.</p><p><b>Hybrid (Linux):</b> الاتنين، وبيبدأ بأقرب CPUs (scheduling domains).</p>`},
+ {n:'Evaluation criteria',h:`<p><b>Starvation</b> (threads أكتر من CPUs) · <b>Overhead</b> (sync وmigration) · <b>Contention</b> (shared queues وlocks) · <b>Latency</b> (الاتصال بين CPUs).</p>`}
 ];
 
 const RT=[
@@ -1481,13 +1979,219 @@ W.reach=root=>{
  $$('input,select',root).forEach(i=>i.oninput=upd);upd();
 };
 
+
+/* ===== Self-study / Lecture 6 / Lecture 7 widgets ===== */
+const JC={A:'#0f766e',B:'#2563eb',C:'#9333ea',D:'#d97706',E:'#dc2626'};
+function cellsGrid(rows,labels){return `<div class="grid" style="grid-template-columns:44px repeat(${rows[0].length},1fr)">${rows.map((r,i)=>`<div class="rowl">${labels[i]}</div>`+r.map(c=>c&&c!=='-'?`<div class="cell" style="background:${JC[c]||'#475569'}">${c}</div>`:`<div class="cell idle">idle</div>`).join('')).join('')}</div>`}
+
+W.race=root=>{
+ const R={bad:[['A','register = count → 5','count = 5'],['A','register = register + 1 → 6','count = 5'],['B','register = count → 5','count = 5'],['B','register = register + 1 → 6','count = 5'],['A','count = register → 6','count = 6'],['B','count = register → 6','count = 6']],
+  good:[['A','acquire() ✓','count = 5'],['A','register = count → 5','count = 5'],['A','register = register + 1 → 6','count = 5'],['A','count = register → 6','count = 6'],['A','release()','count = 6'],['B','acquire() ✓ (after A)','count = 6'],['B','register = count → 6','count = 6'],['B','register = register + 1 → 7','count = 6'],['B','count = register → 7','count = 7'],['B','release()','count = 7']]};
+ let m='bad',k=0;
+ function draw(){
+  const rows=R[m];
+  root.innerHTML=`<div class="seg ltr"><button data-m="bad" class="${m==='bad'?'on':''}">No lock</button><button data-m="good" class="${m==='good'?'on':''}">With mutex</button></div>
+  <div class="scroll"><table class="tbl ltr"><tr><th>#</th><th>Thread</th><th>Action</th><th>Memory</th></tr>${rows.slice(0,k).map((r,i)=>`<tr><td>${i+1}</td><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')||'<tr><td colspan="4">count starts at 5</td></tr>'}</table></div>
+  <div class="row" style="margin-top:8px"><button class="btn" data-n ${k>=rows.length?'disabled':''}>الخطوة التالية</button><button class="btn ghost" data-z>إعادة</button></div>
+  <p class="note ltr">${k<rows.length?'Expected result: 7':(m==='bad'?'<span class="tag r">Final = 6</span> an update was lost (race condition).':'<span class="tag g">Final = 7</span> correct: B entered only after A released the lock.')}</p>`;
+  $$('.seg button',root).forEach(b=>b.onclick=()=>{m=b.dataset.m;k=0;draw()});
+  $('[data-n]',root).onclick=()=>{k++;draw()};$('[data-z]',root).onclick=()=>{k=0;draw()};
+ }
+ draw();
+};
+
+W.sem=root=>{
+ let val=1,st=['idle','idle','idle','idle'],q=[];
+ function init(n){val=n;st=['idle','idle','idle','idle'];q=[];draw()}
+ function draw(){
+  root.innerHTML=`<div class="row ltr"><label>Initial value S = <input class="numin" style="width:80px" type="number" min="1" max="4" value="${root.dataset.n||1}" data-n></label><span class="state ${val<0?'bad':val===0?'busy':'run'}" style="font-size:16px">S = ${val}</span><span class="state idle">waiting: ${q.length}</span></div>
+  <div class="row ltr" style="margin-top:10px">${st.map((s,i)=>`<button class="btn ${s==='in'?'warn':'ghost'}" data-i="${i}" ${s==='blocked'?'disabled':''}>P${i+1}: ${s==='idle'?'wait()':s==='in'?'signal()':'blocked ⏳'}</button>`).join('')}</div>
+  <div class="chipsrow">${st.map((s,i)=>`<span class="state ${s==='in'?'run':s==='blocked'?'bad':'idle'}">P${i+1}: ${s==='in'?'in critical section':s}</span>`).join('')}</div>
+  <p class="note">${val<0?`S سالب (${val}): عدد المنتظرين = ${-val}.`:val===0?'كل الموارد مستخدمة. أي wait() جديدة هتتبلوك.':`فيه ${val} مورد متاح.`}</p>`;
+  $('[data-n]',root).onchange=e=>{root.dataset.n=Math.max(1,Math.min(4,+e.target.value||1));init(+root.dataset.n)};
+  $$('[data-i]',root).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+   if(st[i]==='idle'){val--;if(val<0){st[i]='blocked';q.push(i)}else st[i]='in'}
+   else if(st[i]==='in'){val++;st[i]='idle';if(val<=0&&q.length){const j=q.shift();st[j]='in'}}
+   draw()});
+ }
+ init(1);
+};
+
+W.phil=root=>{
+ let mode='naive',busy=false;
+ function draw(chips,log){
+  root.innerHTML=`<div class="seg ltr"><button data-m="naive" class="${mode==='naive'?'on':''}">Everyone takes left fork first</button><button data-m="lim" class="${mode==='lim'?'on':''}">At most 4 seated</button></div>
+  <div class="chipsrow">${chips.map((c,i)=>`<span class="state ${c[1]}">P${i+1}: ${c[0]}</span>`).join('')}</div>
+  <div class="row"><button class="btn" data-go ${busy?'disabled':''}>شغّل</button></div><p class="note ltr">${log}</p>`;
+  $$('.seg button',root).forEach(b=>b.onclick=()=>{if(busy)return;mode=b.dataset.m;draw(init(),'اضغط شغّل.')});
+  $('[data-go]',root).onclick=run;
+ }
+ const init=()=>[0,1,2,3,4].map(i=>mode==='lim'&&i===4?['waiting outside','idle']:['thinking','idle']);
+ async function run(){
+  busy=true;let c=init();draw(c,'...');
+  for(let i=0;i<(mode==='lim'?4:5);i++){c[i]=['holds left fork','busy'];draw(c,`P${i+1} أخد الشوكة الشمال.`);await sleep(550)}
+  if(mode==='naive'){c=c.map(()=>['waits for right fork','bad']);busy=false;draw(c,'<span class="tag r">Deadlock</span> الكل ماسك شوكة وبيستنى التانية: hold and wait + circular wait.');return}
+  for(let i=3;i>=0;i--){c[i]=['eating','run'];draw(c,`P${i+1} لقى الشوكتين وبياكل.`);await sleep(650);c[i]=['done (released forks)','idle'];draw(c,`P${i+1} خلّص ورجّع الشوك، فاللي قبله يقدر ياخد شوكته اليمين.`);await sleep(450)}
+  c[4]=['can sit now','run'];busy=false;draw(c,'<span class="tag g">No deadlock</span> لأن واحد على الأقل دايماً بيلاقي الشوكتين.');
+ }
+ draw(init(),'اضغط شغّل.');
+};
+
+W.rag=root=>{
+ let r1=false,r2=false,rec=false;
+ function draw(){
+  const cyc=!rec&&r1&&r2;
+  const col=cyc?'#dc2626':'#0f766e';
+  root.innerHTML=`<svg class="svgbox" viewBox="0 0 400 250" style="max-width:420px" role="img" aria-label="resource allocation graph">
+   <defs><marker id="ga" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="${col}"/></marker></defs>
+   <circle cx="80" cy="50" r="26" class="box"/><text x="80" y="55" text-anchor="middle" font-weight="700">P1</text>
+   <circle cx="320" cy="200" r="26" class="box"/><text x="320" y="205" text-anchor="middle" font-weight="700">P2</text>
+   <rect x="294" y="30" width="52" height="40" class="box"/><text x="320" y="55" text-anchor="middle" font-weight="700">R1</text>
+   <rect x="54" y="180" width="52" height="40" class="box"/><text x="80" y="205" text-anchor="middle" font-weight="700">R2</text>
+   <line x1="294" y1="50" x2="108" y2="50" stroke="${col}" stroke-width="3" marker-end="url(#ga)"/>
+   ${rec?`<line x1="80" y1="180" x2="80" y2="78" stroke="${col}" stroke-width="3" marker-end="url(#ga)"/>`:`<line x1="108" y1="200" x2="292" y2="200" stroke="${col}" stroke-width="3" marker-end="url(#ga)"/>`}
+   ${r1&&!rec?`<line x1="80" y1="78" x2="80" y2="178" stroke="${col}" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#ga)"/>`:''}
+   ${r2?`<line x1="320" y1="172" x2="320" y2="72" stroke="${col}" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#ga)"/>`:''}
+   <text x="200" y="130" text-anchor="middle" font-weight="700" style="fill:${cyc?'#dc2626':'var(--muted)'}">${cyc?'Cycle = Deadlock':''}</text></svg>
+  <div class="row ltr"><button class="btn ${r1&&!rec?'warn':'ghost'}" data-a ${rec?'disabled':''}>P1 requests R2 (dashed)</button><button class="btn ${r2?'warn':'ghost'}" data-b>P2 requests R1 (dashed)</button><button class="btn ghost" data-c ${cyc?'':'disabled'}>Recovery: preempt R2 from P2</button><button class="btn ghost" data-z>Reset</button></div>
+  <p class="note">${cyc?'<span class="tag r">Deadlock</span> P1 ماسكة R1 وبتطلب R2، وP2 ماسكة R2 وبتطلب R1. الموارد single-instance فالـ cycle = deadlock.':rec?'<span class="tag g">Recovered</span> الـ OS سحب R2 من P2 وادّاه لـ P1 (preemption). P1 هتخلّص وترجّع R1، وP2 تكمل (بعد rollback).':'مفيش cycle كامل لسه. فعّل الطلبين.'}</p>`;
+  $('[data-a]',root).onclick=()=>{r1=!r1;draw()};$('[data-b]',root).onclick=()=>{r2=!r2;draw()};
+  $('[data-c]',root).onclick=()=>{rec=true;r1=false;r2=true;draw()};$('[data-z]',root).onclick=()=>{r1=r2=rec=false;draw()};
+ }
+ draw();
+};
+
+W.banker=root=>{
+ root.innerHTML=`<div class="row ltr"><label>Available <input class="numin" style="width:80px" type="number" min="0" value="2" data-a></label><label>Allocation <input class="numin" style="width:130px" type="text" value="3,2,2" data-l></label><label>Need <input class="numin" style="width:130px" type="text" value="2,3,7" data-n></label></div><div class="note ltr" data-o></div>`;
+ const nums=s=>s.split(',').map(x=>Number(x.trim()));
+ const upd=()=>{let w=Number($('[data-a]',root).value);const al=nums($('[data-l]',root).value),nd=nums($('[data-n]',root).value);
+  if(al.length!==nd.length||[...al,...nd].some(isNaN)){$('[data-o]',root).textContent='Allocation و Need لازم نفس العدد وأرقام صحيحة.';return}
+  const done=al.map(()=>false),seq=[];let h=`Work = ${w}<br>`;
+  for(let c=0;c<al.length;c++){const i=al.findIndex((_,k)=>!done[k]&&nd[k]<=w);if(i<0)break;h+=`P${i+1}: need ${nd[i]} ≤ ${w} → finishes, returns ${al[i]} → Work = ${w+al[i]}<br>`;w+=al[i];done[i]=true;seq.push('P'+(i+1))}
+  h+=done.every(x=>x)?`<span class="tag g">SAFE</span> safe sequence: <b>${seq.join(' → ')}</b>`:`<span class="tag r">UNSAFE</span> no process can finish with Work = ${w}. Deadlock may happen.`;
+  $('[data-o]',root).innerHTML=h};
+ $$('input',root).forEach(i=>i.oninput=upd);upd();
+};
+
+W.numa=root=>{
+ let t=1,m=1;
+ function draw(){
+  const loc=t===m;
+  const node=n=>`<div class="os" style="${n===t?'border-color:var(--teal)':''}"><h4>Node ${n}</h4><div class="row" style="direction:ltr">${n===t?'<span class="state run">🧵 thread (CPU)</span>':''}${n===m?'<span class="state busy">💾 its data</span>':''}</div></div>`;
+  root.innerHTML=`<div class="two">${node(1)}${node(2)}</div>
+  <div class="row ltr" style="margin-top:10px"><span><b>Thread on:</b></span><div class="seg" style="margin:0"><button data-t="1" class="${t===1?'on':''}">Node 1</button><button data-t="2" class="${t===2?'on':''}">Node 2</button></div><span><b>Data on:</b></span><div class="seg" style="margin:0"><button data-m="1" class="${m===1?'on':''}">Node 1</button><button data-m="2" class="${m===2?'on':''}">Node 2</button></div></div>
+  <div class="cmp"><div><b>Access</b><div class="big" style="color:${loc?'var(--good)':'var(--bad)'}">${loc?'Local: fast':'Remote: slow'}</div><div class="meter"><i style="width:${loc?'30':'90'}%;background:${loc?'var(--good)':'var(--bad)'}"></i></div></div></div>
+  <p class="note">${loc?'الـ thread والداتا على نفس الـ node، فالوصول سريع. ده هدف الـ affinity.':'الوصول بيعدّي على الـ interconnect لـ node تانية فبطيء. الحل: processor affinity (حرّك/ثبّت الـ thread) أو memory affinity (حرّك/حط الداتا جنب الـ thread).'}</p>`;
+  $$('[data-t]',root).forEach(b=>b.onclick=()=>{t=+b.dataset.t;draw()});$$('[data-m]',root).forEach(b=>b.onclick=()=>{m=+b.dataset.m;draw()});
+ }
+ draw();
+};
+
+W.mesi=root=>{
+ let s=['I','I','I'],log='كل الـ caches Invalid (مفيش حد حمّل x).',busy=false;
+ const C={M:'#dc2626',E:'#0f766e',S:'#2563eb',I:'#64748b'};
+ const read=i=>{
+  if(s[i]!=='I'){log=`Core ${i} Read hit (الحالة ${s[i]}). مفيش تغيير.`;return}
+  const oth=s.map((x,k)=>[x,k]).filter(([x,k])=>k!==i&&x!=='I');
+  if(!oth.length){s[i]='E';log=`Core ${i} Read miss: اتحمّل من RAM، ومفيش حد تاني معاه → E.`}
+  else if(oth.some(([x])=>x==='M')){oth.forEach(([x,k])=>s[k]='S');s[i]='S';log=`Core ${i} Read miss: الـ core اللي عنده M بيجاوب بالداتا (وRAM بتتحدث) → الاتنين S.`}
+  else{oth.forEach(([x,k])=>s[k]='S');s[i]='S';log=`Core ${i} Read miss: فيه نسخ تانية → الكل S.`}
+ };
+ const write=i=>{
+  if(s[i]==='M'){log=`Core ${i} Write hit: لسه M.`;return}
+  if(s[i]==='E'){s[i]='M';log=`Core ${i} Write: كان E (النسخة الوحيدة) → M من غير invalidate.`;return}
+  const others=s.some((x,k)=>k!==i&&x!=='I');
+  s=s.map((x,k)=>k===i?'M':'I');log=`Core ${i} Write: ${others?'بيبعت invalidate فالنسخ التانية تبقى I،':''} وهو بيبقى M.`;
+ };
+ function draw(){
+  root.innerHTML=`<div class="chipsrow">${s.map((x,i)=>`<span class="state" style="background:${C[x]};color:#fff;border-color:${C[x]};font-size:16px;padding:10px 16px">Core ${i}: <b>${x}</b></span>`).join('')}</div>
+  <div class="row ltr">${[0,1,2].map(i=>`<button class="btn ghost" data-r="${i}" ${busy?'disabled':''}>C${i} Read</button><button class="btn" data-w="${i}" ${busy?'disabled':''}>C${i} Write</button>`).join('')}</div>
+  <div class="row ltr" style="margin-top:8px"><button class="btn ghost" data-demo ${busy?'disabled':''}>Replay slide example</button><button class="btn ghost" data-z ${busy?'disabled':''}>Reset</button></div>
+  <p class="note">${log}</p><p style="font-size:13.5px;color:var(--muted);margin:6px 0 0">M = dirty وهي النسخة الوحيدة · E = نضيفة ووحيدة · S = نضيفة ممكن في كذا cache · I = لا تُستخدم.</p>`;
+  $$('[data-r]',root).forEach(b=>b.onclick=()=>{read(+b.dataset.r);draw()});$$('[data-w]',root).forEach(b=>b.onclick=()=>{write(+b.dataset.w);draw()});
+  $('[data-z]',root).onclick=()=>{s=['I','I','I'];log='اتعمل reset.';draw()};
+  $('[data-demo]',root).onclick=async()=>{busy=true;s=['I','I','I'];const steps=[()=>read(0),()=>read(1),()=>write(0),()=>read(1)];
+   for(const f of steps){f();draw();await sleep(1100)}busy=false;draw()};
+ }
+ draw();
+};
+
+W.fs=root=>{
+ let mode='adj',ran=false;
+ function draw(){
+  const adj=mode==='adj';
+  root.innerHTML=`<div class="seg ltr"><button data-m="adj" class="${adj?'on':''}">Adjacent (same line)</button><button data-m="pad" class="${!adj?'on':''}">Padded (one line each)</button></div>
+  <div class="two">${adj?`<div class="os"><h4>Cache line 0 (64 B)</h4><div class="row" style="direction:ltr"><span class="blk" style="flex:1;text-align:center">a (Thread 0)</span><span class="blk" style="flex:1;text-align:center;background:var(--amber-soft);color:var(--amber)">b (Thread 1)</span></div></div>`:`<div class="os"><h4>Cache line 0</h4><span class="blk">a (Thread 0)</span></div><div class="os"><h4>Cache line 1</h4><span class="blk" style="background:var(--amber-soft);color:var(--amber)">b (Thread 1)</span></div>`}</div>
+  <div class="row" style="margin-top:10px"><button class="btn" data-go>Run: 10 writes each (alternating)</button></div>
+  <div class="cmp"><div><b>Line transfers caused by invalidation</b><div class="big" style="color:${adj?'var(--bad)':'var(--good)'}">${ran?(adj?20:0):'-'}</div></div><div><b>Result</b><div style="margin-top:6px">${ran?(adj?'<span class="tag r">False sharing</span> كل write بيبطّل نسخة الـ core التاني، فالـ line بتتنقل.':'<span class="tag g">No bouncing</span> كل thread شغال على line لوحده.'):'اضغط Run.'}</div></div></div>
+  <p class="note">رقم توضيحي: كل write في الحالة الأولى لازم تجيب الـ line من الـ core التاني. في الواقع الأرقام بتتفاوت حسب الـ CPU، لكن الحالة المتجاورة بتبقى أبطأ بمرات.</p>`;
+  $$('.seg button',root).forEach(b=>b.onclick=()=>{mode=b.dataset.m;ran=false;draw()});
+  $('[data-go]',root).onclick=()=>{ran=true;draw()};
+ }
+ draw();
+};
+
+W.aff=root=>{
+ const D={no:[['A','E','D','C','B'],['B','A','E','D','C'],['C','B','A','E','D'],['D','C','B','A','E']],yes:[['A','E','A','A','A'],['B','B','E','B','B'],['C','C','C','E','C'],['D','D','D','D','E']]};
+ let m='no';
+ function draw(){
+  root.innerHTML=`<div class="seg ltr"><button data-m="no" class="${m==='no'?'on':''}">Without affinity (SQMS)</button><button data-m="yes" class="${m==='yes'?'on':''}">With affinity</button></div>${cellsGrid(D[m],['CPU0','CPU1','CPU2','CPU3'])}
+  <p class="note">${m==='no'?'<span class="tag r">كل الـ jobs بتقفز</span> كل job بيتنقل بين CPUs، فالـ cache بتبرد وبيحصل misses.':'<span class="tag g">E بس بتتنقل</span> A–D بيفضلوا على CPUs بتاعتهم، فالـ cache دافية.'}</p>`;
+  $$('.seg button',root).forEach(b=>b.onclick=()=>{m=b.dataset.m;draw()});
+ }
+ draw();
+};
+
+W.qs=root=>{
+ let q=[['A','C'],['B','D']],msg='';
+ const base=()=>[['A','C'],['B','D']];
+ function draw(){
+  const idle=q.findIndex(x=>x.length===0),over=q.findIndex(x=>x.length>1);
+  root.innerHTML=`<div class="two">${q.map((x,i)=>`<div class="os"><h4>CPU${i} queue</h4><div class="row" style="direction:ltr;min-height:44px">${x.map(j=>`<button class="btn" style="background:${JC[j]};color:#fff" data-c="${i}" data-j="${j}">${j}</button>`).join('')||'<span class="state bad">idle</span>'}</div><small style="color:var(--muted)">${x.length?x.map(j=>`${j}: ${Math.round(100/x.length)}% of CPU${i}`).join(' · '):'مفيش شغل'}</small></div>`).join('')}</div>
+  <div class="row ltr" style="margin-top:10px"><button class="btn ghost" data-p ${idle>=0&&over>=0?'':'disabled'}>Pull migration (idle CPU takes a job)</button><button class="btn ghost" data-z>Reset</button></div>
+  <p class="note">${idle>=0&&over>=0?`<span class="tag r">Load imbalance</span> CPU${idle} فاضي وCPU${over} مزحوم. الحل: migration (pull أو push).`:idle>=0&&over<0?'مفيش شغل متبقي كفاية للتوازن.':'اضغط على job علشان تخلّصه (مثلاً C ثم A).'} ${msg}</p>`;
+  $$('[data-j]',root).forEach(b=>b.onclick=()=>{const i=+b.dataset.c;q[i]=q[i].filter(x=>x!==b.dataset.j);msg='';draw()});
+  $('[data-p]',root).onclick=()=>{const j=q[over].pop();q[idle].push(j);msg=`(انتقلت ${j} من CPU${over} إلى CPU${idle}. تمن: الـ cache بتاعتها بردت.)`;draw()};
+  $('[data-z]',root).onclick=()=>{q=base();msg='';draw()};
+ }
+ draw();
+};
+
+W.mk=root=>{
+ root.innerHTML=`<div class="row ltr"><label>Jobs <input class="numin" style="width:170px" type="text" value="4,5,6,7" data-j></label><label>CPUs <input class="numin" style="width:70px" type="number" min="1" max="4" value="2" data-c></label></div><div data-o></div>`;
+ const upd=()=>{
+  const jobs=$('[data-j]',root).value.split(',').map(x=>Number(x.trim())).filter(x=>x>0).slice(0,12),m=Math.max(1,Math.min(4,Math.floor(+$('[data-c]',root).value)||1));
+  const sched=js=>{const l=Array.from({length:m},()=>[]);js.forEach(j=>{let b=0;l.forEach((x,i)=>{if(x.reduce((s,y)=>s+y,0)<l[b].reduce((s,y)=>s+y,0))b=i});l[b].push(j)});return l};
+  const show=(t,l)=>{const ms=Math.max(...l.map(x=>x.reduce((s,y)=>s+y,0)));return `<b class="ltr" style="display:block;margin-top:10px">${t}: makespan = <span style="color:var(--teal-d)">${ms}</span></b>`+l.map((x,i)=>`<div class="lane"><span class="ln">CPU${i} (${x.reduce((s,y)=>s+y,0)})</span><div class="bar">${x.map((j,k)=>`<div class="sg-t${(k+i)%4+1}" style="flex:${j} 1 0">${j}</div>`).join('')}</div></div>`).join('')};
+  const tot=jobs.reduce((s,x)=>s+x,0),lb=Math.max(Math.ceil(tot/m),Math.max(...jobs,0));
+  $('[data-o]',root).innerHTML=jobs.length?show('Arrival order',sched(jobs))+show('Longest first',sched(jobs.slice().sort((a,b)=>b-a)))+`<p class="note ltr">Total work = ${tot} → lower bound on makespan = max(⌈${tot}/${m}⌉, longest job) = <b>${lb}</b>. اللي يقرّب من الحد الأدنى هو الأحسن.</p>`:'<p class="note">اكتب أطوال الـ jobs.</p>';
+ };
+ $$('input',root).forEach(i=>i.oninput=upd);upd();
+};
+
+W.gang=root=>{
+ let g=false;
+ function draw(){
+  const slots=g?[['A','A','A','A'],['B','C','-','-']]:[['A','A','A','A'],['B','-','-','-'],['C','-','-','-']];
+  const rows=[0,1,2,3].map(c=>slots.map(s=>s[c])),used=slots.flat().filter(x=>x!=='-').length,tot=slots.length*4;
+  root.innerHTML=`<div class="seg ltr"><button data-g="0" class="${!g?'on':''}">No gang (3 slices)</button><button data-g="1" class="${g?'on':''}">Two 1-thread apps = one gang (2 slices)</button></div>${cellsGrid(rows,['CPU0','CPU1','CPU2','CPU3'])}
+  <div class="cmp"><div><b>Used</b><div class="big" style="color:var(--teal)">${used}/${tot}</div></div><div><b>Wasted</b><div class="big" style="color:var(--bad)">${Math.round((tot-used)/tot*100)}%</div></div></div>
+  <p class="note">A = تطبيق بـ 4 threads، B وC = تطبيقين بـ thread واحد. ${g?'لما B وC اشتغلوا مع بعض في slice واحد قلّ الضايع.':'كل slice للـ 1-thread بيسيب 3 CPUs فاضية.'}</p>`;
+  $$('[data-g]',root).forEach(b=>b.onclick=()=>{g=b.dataset.g==='1';draw()});
+ }
+ draw();
+};
+
 /* ===================== APP ===================== */
 const LEC=[
- {id:'l0',n:'المحاضرة 0',s:'Intro, System Types & Interrupts'},
+ {id:'l0',n:'المحاضرة 1',s:'Intro, System Types & Interrupts'},
  {id:'l2',n:'المحاضرة 2',s:'I/O, Storage, OS Structure & Protection'},
  {id:'l3',n:'المحاضرة 3',s:'Processes & Threads'},
  {id:'l4',n:'المحاضرة 4',s:'CPU Scheduling'},
- {id:'l5',n:'المحاضرة 5',s:'Memory Management'}];
+ {id:'sd',n:'Self Study',s:'Process Synchronization & Deadlock'},
+ {id:'l5',n:'المحاضرة 5',s:'Memory Management'},
+ {id:'l6',n:'المحاضرة 6',s:'Multiprocessor, NUMA & Cache Coherence'},
+ {id:'l7',n:'المحاضرة 7',s:'Multiprocessor Scheduling'}];
 const TABS=[['c','شرح المفاهيم'],['q','الكويز'],['e','أسئلة مقالية']];
 let curL='l0',curT='c';
 
